@@ -9,8 +9,8 @@ class LoginPage:
         self.login_button = page.get_by_role("button", name="Login", exact=True)
         self.error_message = page.locator(".oxd-alert-content-text")
         self.required_messages = page.locator(".oxd-input-field-error-message")
-        self.forgot_password_link = page.get_by_role(
-            "link", name="Forgot your password?", exact=True
+        self.forgot_password_link = page.get_by_text(
+            "Forgot your password?", exact=True
         )
     def navigate_to_url(self, url: str) -> None:
         self.page.goto(url)
