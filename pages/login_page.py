@@ -13,7 +13,8 @@ class LoginPage:
             "Forgot your password?", exact=True
         )
     def navigate_to_url(self, url: str) -> None:
-        self.page.goto(url)
+        self.page.goto(url, wait_until="commit")
+        self.username_field.wait_for(state="visible")
 
     def login(self, username: str, password: str) -> None:
         self.username_field.fill(username)

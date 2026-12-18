@@ -11,6 +11,10 @@ class ForgotPasswordPage(LoginPage):
         self.success_message = page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         self.error_message = page.locator(".oxd-alert-content-text")
 
+    def expect_loaded(self) -> None:
+        expect(self.page).to_have_url(
+            re.compile(r"/auth/requestPasswordResetCode")
+        )
 
     def enter_username(self, username: str) -> None:
         self.username_field.fill(username)
